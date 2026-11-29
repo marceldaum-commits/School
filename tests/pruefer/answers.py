@@ -1,7 +1,8 @@
 # Unabhängige Prüfung jeder Lösung: Aufgabe aus den Bausteinen selbst lösen und mit der hinterlegten Lösung vergleichen
 import json, re, sys, collections, math
 from fractions import Fraction as F
-sys.path.insert(0, '/tmp/claude-0/-home-user/f715e653-a171-56e1-b20f-9cef6d29641b/scratchpad/kp')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # stories.py liegt neben diesem Skript
 from stories import solve_story, val
 SUPD = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'}
 def sup(s): return int(''.join(SUPD[c] for c in s))

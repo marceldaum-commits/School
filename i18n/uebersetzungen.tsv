@@ -2653,3 +2653,15 @@ Adventskalender: Kinder sehen nach Türchen 24 nur noch eine Belohnung; der Guts
 einlösbar bis	redeemable until	можна використати до
 Einmal je Familie einlösbar, nicht mit anderen Gutscheinen kombinierbar. Gilt nicht für Probestunden, Übungsbücher oder Lern-Apps.	Can be redeemed once per family, cannot be combined with other vouchers. Not valid for trial lessons, practice books or learning apps.	Можна використати один раз на родину, не поєднується з іншими ваучерами. Не діє для пробних занять, посібників і навчальних застосунків.
 Gutschein-Text im Elternbereich überarbeitet	Voucher text in the parents' area revised	Текст ваучера в розділі для батьків перероблено
+Aufgenommen = nutzbar	Absorbed = useful	Спожито = корисна
+Ein Gerät hat {} Watt Leistung. Wie viel Energie braucht es in {} Sekunden (in Joule)?	A device has a power of {} watts. How much energy does it need in {} seconds (in joules)?	Пристрій має потужність {} Вт. Скільки енергії йому потрібно за {} секунд (у джоулях)?
+Ein Motor hat einen Wirkungsgrad von {} %. Er gibt {} Joule nutzbar ab. Wie viel Energie nimmt er auf?	A motor has an efficiency of {} %. It delivers {} joules of useful energy. How much energy does it take in?	Двигун має ККД {} %. Він віддає {} джоулів корисної енергії. Скільки енергії він споживає?
+Eine Heizung mit {} Watt läuft {} Stunden. Wie viele Kilowattstunden (kWh) verbraucht sie?	A heater with {} watts runs for {} hours. How many kilowatt hours (kWh) does it use?	Обігрівач потужністю {} Вт працює {} годин. Скільки кіловат-годин (кВт·год) він споживає?
+Eine Lampe mit {} Watt leuchtet {} Stunden. Wie viel Energie verbraucht sie in Wattstunden (Wh)?	A lamp with {} watts is on for {} hours. How much energy does it use in watt hours (Wh)?	Лампа потужністю {} Вт світить {} годин. Скільки енергії вона споживає у ват-годинах (Вт·год)?
+Eine Maschine nimmt {} Joule Energie auf und gibt {} Joule nutzbar ab. Wie groß ist der Wirkungsgrad in Prozent?	A machine takes in {} joules of energy and delivers {} joules of useful energy. What is the efficiency in percent?	Машина споживає {} джоулів енергії й віддає {} джоулів корисної. Який ККД у відсотках?
+Energie = Leistung	Energy = power	Енергія = потужність
+Wirkungsgrad	Efficiency	ККД
+Wirkungsgrad = nutzbare Energie	Efficiency = useful energy	ККД = корисна енергія
+aufgenommene Energie	absorbed energy	спожита енергія
+{} Watt sind {} Kilowatt	{} watts are {} kilowatts	{} Вт — це {} кВт
+Neue Sachaufgaben aus der Physik: Energie, Leistung und Wirkungsgrad (Lampe, Heizung, Motor)	New word problems from physics: energy, power and efficiency (lamp, heater, motor)	Нові текстові задачі з фізики: енергія, потужність і ККД (лампа, обігрівач, двигун)

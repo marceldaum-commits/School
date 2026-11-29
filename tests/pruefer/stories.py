@@ -19,6 +19,12 @@ def st(tpl):
 st('Ein Preis von # € steigt erst um # % und sinkt dann um # %. Wie hoch ist er am Ende?')(lambda b, p, q: b * (1 + p / 100) * (1 - q / 100))
 st('Nach einer Erhöhung um # % kostet etwas # €. Was hat es vorher gekostet?')(lambda p, x: x / (1 + p / 100))
 st('Nach # % Rabatt kostet etwas # €. Was hat es vorher gekostet?')(lambda p, x: x / (1 - p / 100))
+# ---------- Physik: Energie, Leistung, Wirkungsgrad (Fr 27.11./So 29.11.2026) ----------
+st('Eine Lampe mit # Watt leuchtet # Stunden. Wie viel Energie verbraucht sie in Wattstunden (Wh)?')(lambda P, t: P * t)
+st('Ein Gerät hat # Watt Leistung. Wie viel Energie braucht es in # Sekunden (in Joule)?')(lambda P, t: P * t)
+st('Eine Heizung mit # Watt läuft # Stunden. Wie viele Kilowattstunden (kWh) verbraucht sie?')(lambda P, t: P * t / 1000)
+st('Eine Maschine nimmt # Joule Energie auf und gibt # Joule nutzbar ab. Wie groß ist der Wirkungsgrad in Prozent?')(lambda a, n: n / a * 100)
+st('Ein Motor hat einen Wirkungsgrad von # %. Er gibt # Joule nutzbar ab. Wie viel Energie nimmt er auf?')(lambda pc, n: n / (pc / 100))
 # ---------- Textaufgaben ----------
 st('Im Stall stehen # Pferde und # Kühe. Wie viele Tiere sind es zusammen?')(lambda a, b: a + b)
 st('N ist # Jahre alt. N ist # Jahre älter. Wie alt ist N?')(lambda a, b: a + b)
