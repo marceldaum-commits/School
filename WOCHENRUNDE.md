@@ -2,6 +2,10 @@
 
 Neuester Beitrag oben.
 
+## Wochenrunde 01.12.2026 (verspätet, 02.12.)
+
+**Stand:** 3.37.0 auf `rechenblitz-test`, nichts live. Prüfer 279.000/279.000 richtig. **Vorschlag:** Fr 04.12. weitere Sachaufgaben (Prozent/Zins, Geometrie); Di 08.12. Wunschthemen aus Marcels Test. **Abgeben/Übernehmen:** Eltern-Tor- und Zähl-Bausteine als Muster für andere Apps. **Wartet auf:** /zahlensprint/, /zaehler/v1/e, Advent-Antworten, Tonstudio-Adresse. **V83:** nicht betroffen (kein Konto, Kauf nur hinter Eltern-Tor).
+
 ## Wochenrunde 24.11.2026 (Beitrag bis 17:00)
 
 **Rhythmus (Marcel 21.11., Dauerregel):** Arbeit jede Woche Di ab 15:00 bis einschließlich So, Pause Mo und Di bis 15:00, außer Marcel sagt etwas anderes. Montagstermine wandern auf Di, die Wochenrunde beginnt Di 15:07. Tagesaufgabe Mi–So 5:41, dazu Di 14:55 durch die AppZentrale.
