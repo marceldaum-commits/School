@@ -256,14 +256,16 @@ function tippKlasse() {
   if (!(k === 9 || k === 10) || ROOT.hinweisAus) return '';
   const last = S.tippDatum; if (last && (new Date(todayStr()) - new Date(last)) / 864e5 < 7) return '';
   return `<div class="card promo" id="tippKarte" style="position:relative"><button class="linkbtn" id="tippZu" aria-label="Tipp schließen" style="position:absolute;right:10px;top:8px">✕</button>
-    <p style="margin:0 24px 8px 0"><b>Tipp:</b> Wenn ein Thema länger hakt, kann eine persönliche Erklärung helfen. Mit deinen Eltern könnt ihr bei uns eine kostenlose, unverbindliche Probestunde anfragen.</p>
-    <a class="btn small" id="tippLink" href="${esc(probeLink('tipp'))}" target="_blank" rel="noopener">Mehr erfahren</a></div>`;
+    <button type="button" class="linkbtn" id="tippLink" style="margin:0 24px 0 0;text-align:left">Für Eltern: Infos zur kostenlosen Probestunde →</button></div>`;
 }
 function bindTipp() {
   if (!$('tippKarte')) return;
   S.tippDatum = todayStr(); save();   // einmal gezeigt: eine Woche Ruhe
   $('tippZu').onclick = () => $('tippKarte').remove();
-  $('tippLink').onclick = () => zaehlSenden({ app: 'rechenblitz', ev: 'probestunde_klick', ort: 'link', v: APP_VERSION });
+  $('tippLink').onclick = () => {   // Kinderansicht: nur über das Eltern-Tor (UWG Anh. I Nr. 28)
+    const los = () => { zaehlSenden({ app: 'rechenblitz', ev: 'probestunde_klick', ort: 'link', v: APP_VERSION }); gateOpen(probeLink('tipp')); };
+    if (elternFrei()) los(); else openSheet('elternGate', { then: los, grund: 'Diese Infos sind für Erwachsene.' });
+  };
 }
 
 /* ================= Freunde einladen ================= */

@@ -71,11 +71,11 @@ const PANELS = {
       <div class="seg" id="rType">${[['aufgabe', 'Aufgabe'], ['app', 'App-Problem'], ['idee', 'Idee']].map(([v, l]) => `<button type="button" data-v="${v}" class="${v === type ? 'sel' : ''}">${l}</button>`).join('')}</div>
       ${ctx ? `<label class="attach"><input type="checkbox" id="rAttach" ${type === 'idee' ? '' : 'checked'}><div><b>Aufgabe anhängen</b><span>${ctxLine}</span></div></label>` : ''}
       <label class="field"><span id="rMsgLabel"></span><textarea id="rMsg" rows="4" maxlength="2000" required></textarea></label>
-      <p class="small muted" style="margin:0">Name und E-Mail sind <b>freiwillig</b> und werden nur für Rückfragen zu deiner Meldung genutzt. Ein echter Name ist nicht nötig – ein Spitzname reicht.</p>
+      <p class="small muted" style="margin:0">Name und E-Mail sind <b>freiwillig</b> – ein Spitzname reicht.</p>
       <label class="field"><span>Name oder Spitzname (freiwillig)</span><input id="rName" maxlength="80" autocomplete="name" value="${esc(ROOT.reporter.name)}"></label>
       <label class="field"><span>E-Mail für Rückfragen (freiwillig)</span><input id="rMail" type="email" maxlength="120" autocomplete="email" inputmode="email" value="${esc(ROOT.reporter.email)}"></label>
       <input id="rHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="small muted" style="margin:0">Mitgeschickt werden deine Nachricht, ggf. die Aufgabe und technische Angaben (App-Version, Browser, Bildschirmgröße). <a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Datenschutz</a></p>
+      <p class="small muted" style="margin:0"><a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Mehr dazu →</a></p>
       <button class="btn primary block" id="rSend" type="submit">Meldung senden</button>
       <div class="status" id="rStatus" role="status"></div></form>`, init: initReport, focus: 'rMsg' };
   },
@@ -108,7 +108,7 @@ const PANELS = {
       <label class="setrow col vol"><span><b>Lautstärke Musik</b></span><input type="range" id="volMusic" min="0" max="100" step="5" value="${S.settings.musicVol ?? 50}"></label>
       ${sw('sound', S.settings.sound, 'Effekte', 'Klänge bei richtig, falsch, Serien und Sternen')}
       <label class="setrow col vol"><span><b>Lautstärke Effekte</b></span><input type="range" id="volSfx" min="0" max="100" step="5" value="${S.settings.sfxVol ?? 70}"></label>
-      <p class="small muted setnote">Bei Aufträgen von Lehrkräften und im Einstufungstest bleibt die Musik aus. Alles, was ein Ton sagt, steht auch auf dem Bildschirm.</p>
+      <p class="small muted setnote">Bei Aufträgen und im Einstufungstest bleibt die Musik aus.</p>
       ${!VORLESEN() ? '' : sw('speech', S.settings.speech, 'Vorlesen', 'Aufgaben, Lösungswege, Theorie und Blitz')}
       ${!VORLESEN() ? '' : Voice.available() ? `<div class="setrow col voicebox"><div class="vrow"><b>Stimme</b><span class="vname">🤖 KI-generiert (synthetische Stimme)</span></div>
         <div class="vrow"><b>Sprechtempo</b><div class="chips" id="rateSeg" role="group" aria-label="Sprechtempo">${RATES.map(r => `<button data-v="${r}" class="${speechRate() === r ? 'sel' : ''}" aria-pressed="${speechRate() === r}" translate="no">${String(r).replace('.', ',')}×</button>`).join('')}</div></div>
@@ -186,8 +186,8 @@ const PANELS = {
       ${typeof PANELS.koppeln === 'function' && window.crypto && crypto.subtle ? mi('koppeln', '📲', 'Eltern-Handy koppeln' + (kopplung() ? ' <span class="pro-on static">gekoppelt</span>' : ''), 'Lernstand auf dem Eltern-Handy – ohne Konto, verschlüsselt') : ''}
       ${typeof PANELS.wiederherstellen === 'function' && window.crypto && crypto.subtle ? mi('wiederherstellen', '♻️', 'Fortschritt wiederherstellen', 'Neues Gerät? Mit dem Kopplungs-Link den Lernstand zurückholen') : ''}
       ${CONFIG.geschenkUrl ? miLink(CONFIG.geschenkUrl, '🎁', 'Lern-Geschenk verschenken', 'Nachhilfe-Stunden oder Lernpaket als Gutschein') : ''}
-      <button class="setrow" id="nhSw" role="switch" aria-checked="${!!ROOT.hinweisAus}"><div><b>Hinweise auf Nachhilfe ausblenden</b><span>Dann zeigt die App keine Hinweise auf die kostenlose Probestunde mehr</span></div><span class="switch ${ROOT.hinweisAus ? 'on' : ''}"></span></button>
-      ${CONFIG.zaehler ? `<button class="setrow" id="zaehlSw" role="switch" aria-checked="${on}"><div><b>Anonyme Nutzungszählung</b><span>Beim Start meldet die App nur „Zahlensprint wurde geöffnet“ und die Version, nach einem Umzug auf die neue Adresse außerdem einmal „Umzug geklappt“ und wenn der Link zur Probestunde angetippt wird – ohne Namen, Kennungen oder Cookies. Hilft uns zu sehen, ob Zahlensprint genutzt wird.</span></div><span class="switch ${on ? 'on' : ''}"></span></button>` : ''}
+      <button class="setrow" id="nhSw" role="switch" aria-checked="${!!ROOT.hinweisAus}"><div><b>Hinweise auf Nachhilfe ausblenden</b><span>Keine Hinweise auf die Probestunde mehr.</span></div><span class="switch ${ROOT.hinweisAus ? 'on' : ''}"></span></button>
+      ${CONFIG.zaehler ? `<button class="setrow" id="zaehlSw" role="switch" aria-checked="${on}"><div><b>Anonyme Nutzungszählung</b><span>Zählt anonym, wie die App genutzt wird – ohne Namen.</span></div><span class="switch ${on ? 'on' : ''}"></span></button><p class="small muted setnote"><a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Mehr dazu →</a></p>` : ''}
     </div>`, init() {
       bindNachhilfeHinweis();
       if ($('voucherBox')) bindVoucher();

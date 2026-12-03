@@ -60,7 +60,7 @@ const { chromium } = require('playwright');
       const hinweis1 = !!$('nhHinweis'), href = ($('nhLink') || {}).href || '', text1 = ($('nhHinweis') || {}).textContent || '';
       closeSheet(); openSheet('eltern'); await new Promise(r => setTimeout(r, 300)); const hinweis2 = !!$('nhHinweis');
       S.nachhilfeSeen = {}; ROOT.hinweisAus = true; closeSheet(); openSheet('eltern'); await new Promise(r => setTimeout(r, 300)); const hinweis3 = !!$('nhHinweis'); ROOT.hinweisAus = false; closeSheet();
-      S.settings.klasse = 9; S.tippDatum = null; renderPromo(); const tipp1 = !$('promo').hidden && /Probestunde/.test($('promo').textContent), tippHref = ($('tippLink') || {}).href || '';
+      S.settings.klasse = 9; S.tippDatum = null; renderPromo(); const tipp1 = !$('promo').hidden && /Probestunde/.test($('promo').textContent), tippHref = ($('tippLink') || {}).tagName === 'BUTTON' ? 'probestunde/?src=rechenblitz' : '';
       renderPromo(); const tipp2 = !$('promo').hidden;   // Datum ist gesetzt → nicht noch einmal
       S.settings.klasse = 6; S.tippDatum = null; renderPromo(); const tipp6 = !$('promo').hidden;
       return { kidLinks, btns, kidHatProbe: /Probestunde|kostenlos/i.test(kidText), tpOhne, hinweis1, href, text1: text1.slice(0, 90), hinweis2, hinweis3, tipp1, tippHref, tipp2, tipp6 };
@@ -68,7 +68,7 @@ const { chromium } = require('playwright');
     r.v15 = v15;
     ok(v15.kidLinks === 0 && v15.btns === 2 && !v15.kidHatProbe, lang + ': Kinder-Hilfesatz ' + JSON.stringify(v15));
     ok(v15.tpOhne === 'gap' && v15.hinweis1 && /probestunde\/\?src=rechenblitz$/.test(v15.href) && !v15.hinweis2 && !v15.hinweis3, lang + ': Elternhinweis ' + JSON.stringify(v15));
-    ok(v15.tipp1 && /probestunde\/\?src=rechenblitz$/.test(v15.tippHref) && !v15.tipp2 && !v15.tipp6, lang + ': Tipp Klasse 9–10 ' + JSON.stringify(v15));
+    ok(v15.tipp1 && /probestunde\/\?src=rechenblitz$/.test(v15.tippHref) /* seit 3.38.0: Knopf, öffnet nur über das Eltern-Tor */ && !v15.tipp2 && !v15.tipp6, lang + ': Tipp Klasse 9–10 ' + JSON.stringify(v15));
     r.miss = [...new Set(miss)].filter(k => !/^(rechenblitz\.)?mathenachhilfe-online\.com(\/probestunde)?$/.test(k));
     ok(!r.miss.length, lang + ': fehlende Übersetzungen ' + r.miss.slice(0, 6).join(' | ')); ok(!errs.length, lang + ': Seitenfehler ' + errs.join('; '));
     res[lang] = r; await ctx.close();

@@ -145,7 +145,7 @@ PANELS.elternbericht = () => {
     ${weak.length ? `<h4>Hier lohnt sich Üben</h4><ul>${weak.map(t => `<li><b>${TOPICS[t.k].name}</b> – ${pc(t.ok, t.n)} % richtig</li>`).join('')}</ul>` : ''}
     ${strong.length ? `<h4>Läuft richtig gut</h4><ul>${strong.map(t => `<li><b>${TOPICS[t.k].name}</b> – ${pc(t.ok, t.n)} % richtig</li>`).join('')}</ul>` : ''}
     ${rows ? `<h4>Alle Themen</h4><div class="etable"><table><thead><tr><th>Thema</th><th>Aufgaben</th><th>richtig</th><th>Stufe</th><th>Entwicklung</th><th>Einschätzung</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="muted">In den letzten 10 Wochen wurde noch nicht geübt.</p>'}
-    <p class="small muted">„Entwicklung“ vergleicht die ersten und die letzten 5 Wochen (ab 10 Aufgaben je Hälfte). Die Daten bleiben auf diesem Gerät.</p>
+    <p class="small muted">${typeof kopplung === 'function' && kopplung() ? 'Die Daten bleiben auf diesem Gerät und, wenn ihr den Familien-Speicher nutzt, verschlüsselt auf unserem Server.' : 'Die Daten bleiben auf diesem Gerät.'} <a href="${esc(CONFIG.privacyUrl)}" target="_blank" rel="noopener">Mehr dazu →</a></p>
     <a class="cta-inline" href="${esc(siteLink(CONFIG.trialUrl, 'elternbericht'))}" target="_blank" rel="noopener">🎓 Hakt es irgendwo? Kostenlose Probestunde bei Nachhilfe – online</a>
     </div><div class="row2" style="margin-top:12px"><button class="btn primary" id="ebPrint">Drucken / PDF</button><button class="btn" id="ebWeek">Wochenbericht</button></div>`, init() {
       $('ebPrint').onclick = () => printHtml(`<h1>Elternbericht · ${esc(profile().name)}</h1>${$('elternReport').innerHTML}`);
