@@ -208,6 +208,16 @@ st('Ein Futtervorrat reicht für # Pferde # Tage. Nach # Tagen werden # Pferde d
 st('# Maschinen stellen in # Stunden # Teile her. Wie viele Teile stellen # Maschinen in # Stunden her?')(lambda m1, h1, n, m2, h2: n / (m1 * h1) * m2 * h2)
 st('# Arbeiter pflastern einen Platz in # Tagen. Wie viele Tage brauchen # Arbeiter für # gleich große Plätze?')(lambda a, t, b, f: a * t * f / b)
 
+# ---------- Prozent, Zins, Geometrie (Fr 04.12.2026) ----------
+st('Die Rechnung im Restaurant beträgt # €. N gibt # % Trinkgeld. Wie viel Euro Trinkgeld sind das?')(lambda r, pc: r * pc / 100)
+st('Eine Jeans kostet # €. Der Preis steigt um # %. Wie viel kostet sie danach?')(lambda p, pc: p * (1 + pc / 100))
+st('# Kinder der Schule fahren mit dem Rad. Das sind # % aller Kinder. Wie viele Kinder hat die Schule?')(lambda x, pc: x / (pc / 100))
+st('Ein quadratischer Platz hat einen Umfang von # m. Wie groß ist seine Fläche in Quadratmetern?')(lambda u: (u / 4) ** 2)
+st('Ein rechteckiger Garten ist # m lang und # m breit. Rundherum soll ein Zaun stehen, ein Meter kostet # €. Wie teuer ist der Zaun?')(lambda a, b, p: 2 * (a + b) * p)
+st('Ein Rechteck ist # cm breit und hat eine Fläche von # cm². Wie lang ist es?')(lambda b, f: f / b)
+st('# € werden 2 Jahre lang mit # % Zinsen pro Jahr angelegt. Die Zinsen des ersten Jahres werden im zweiten Jahr mitverzinst. Wie viel Euro sind es nach 2 Jahren?')(lambda k, p: k * (1 + p / 100) ** 2)
+st('Ein Aquarium ist # cm lang, # cm breit und # cm hoch. Wie viele Liter Wasser passen hinein, wenn es ganz voll ist?')(lambda l, b, h: l * b * h / 1000)
+
 def solve_story(text):
     for r, fn in S:
         m = r.match(text)
