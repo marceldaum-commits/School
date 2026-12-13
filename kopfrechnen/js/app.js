@@ -870,6 +870,24 @@ function duelRender(i, state) {
   a.textContent = state === 'no' ? showAns(t.a) : P_.input.replace('-', '−') || ' ';
   dEl(i, '.dscore').textContent = `${P_.score}/${DU.target}`;
   dEl(i, '.dbar i').style.width = (P_.score / DU.target * 100) + '%';
+  const fitKey = DU.started + ':' + P_.idx;
+  if (P_.fit !== fitKey) { P_.fit = fitKey; duelFit(i); }   // nur bei neuer Aufgabe messen, nicht bei jedem Tastendruck
+}
+// Duell: lange Aufgaben (Gleichungssysteme, Statistik, Textaufgaben …) wie im Spiel (fitExpr) kleiner setzen, bis sie in ihr Feld passen – nur Darstellung
+function duelFit(i) {
+  const el = dEl(i, '.dexpr'), box = dEl(i, '.dtask');
+  if (!el || !box) return;
+  if (I18N.lang !== 'de') i18nTree(box);   // erst übersetzen, dann messen
+  el.style.fontSize = ''; box.classList.remove('tight');
+  const story = el.classList.contains('storymode'), min = story ? 11 : 14;
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  const tooBig = () => { const kids = [...box.children].filter(c => c.offsetHeight), gap = parseFloat(getComputedStyle(box).rowGap) || 0, cs = getComputedStyle(box);
+    const need = kids.reduce((n, c) => n + c.offsetHeight, 0) + gap * (kids.length - 1) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    return el.scrollWidth > box.clientWidth - 12 || need > box.clientHeight + 0.5; };
+  const shrink = to => { while (tooBig() && size > to) { size -= story ? 1 : 2; el.style.fontSize = size + 'px'; } };
+  shrink(story ? 13 : 20);                       // erst die Schrift etwas kleiner (lesbar bleiben)
+  if (tooBig()) box.classList.add('tight');      // reicht das nicht: Abstände weg, Antwortfeld 32 px
+  shrink(min);                                   // dann bis zur Mindestgröße
 }
 function duelPress(i, k) {
   if (!DU || DU.over || !DU.started) return;
@@ -926,4 +944,4 @@ addEventListener('keydown', e => {
     if (e.key === 'Escape') $('btnMenu')?.click();
   } else if (scr === 'duel' && e.key === 'Escape') { DU = null; goHome(); }
 });
-addEventListener('resize', () => { if (currentScreen() === 'game' && G?.task) fitExpr(); });
+addEventListener('resize', () => { if (currentScreen() === 'game' && G?.task) fitExpr(); if (currentScreen() === 'duel' && DU) [0, 1].forEach(duelFit); });

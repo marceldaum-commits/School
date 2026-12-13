@@ -2556,4 +2556,5 @@ I18N.add('en', {"% sind":"% are",
 "Was Pro enthält · Code einlösen":"What Pro includes · redeem a code",
 "Pro-Hinweise für Kinder ohne Preis und ohne Kauf-Knopf – Kaufen nur im Bereich für Erwachsene":"Pro notes for children without price or buy button – buying only in the area for adults",
 "Adventskalender ohne Gutschein-Hinweise":"Advent calendar without voucher notes",
-"Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben":"New on-screen keypad in the style of the calculators on our website: calm keys that give gently when you tap them"});
+"Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben":"New on-screen keypad in the style of the calculators on our website: calm keys that give gently when you tap them",
+"Duell auf kleinen Handys: Das Antwortfeld zwischen den zwei Tastenfeldern ist wieder gut zu sehen":"Duel on small phones: the answer box between the two keypads is easy to see again"});

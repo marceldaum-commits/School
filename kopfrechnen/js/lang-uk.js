@@ -2556,4 +2556,5 @@ I18N.add('uk', {"% sind":"% — це",
 "Was Pro enthält · Code einlösen":"Що містить Pro · активувати код",
 "Pro-Hinweise für Kinder ohne Preis und ohne Kauf-Knopf – Kaufen nur im Bereich für Erwachsene":"Підказки про Pro для дітей без ціни й кнопки купівлі — купівля лише в розділі для дорослих",
 "Adventskalender ohne Gutschein-Hinweise":"Адвент-календар без згадок про ваучер",
-"Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben":"Нова екранна клавіатура в стилі калькуляторів на нашому сайті: спокійні клавіші, що м’яко піддаються під час натискання"});
+"Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben":"Нова екранна клавіатура в стилі калькуляторів на нашому сайті: спокійні клавіші, що м’яко піддаються під час натискання",
+"Duell auf kleinen Handys: Das Antwortfeld zwischen den zwei Tastenfeldern ist wieder gut zu sehen":"Дуель на малих телефонах: поле відповіді між двома клавіатурами знову добре видно"});
