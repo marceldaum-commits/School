@@ -1,8 +1,9 @@
 'use strict';
 // Rechenblitz – Versionen mit Datum (neueste oben). Wird unter „Was ist neu?“ angezeigt.
-const APP_VERSION = '3.28.3';
-const APP_DATE = '2026-11-19';
+const APP_VERSION = '3.28.5';
+const APP_DATE = '2026-12-13';
 const CHANGELOG = [
+  ['3.28.5', '2026-12-13', ['Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben']],
   ['3.28.3', '2026-11-19', ['Adventskalender ohne Gutschein-Hinweise']],
   ['3.28.2', '2026-11-19', ['Pro-Hinweise für Kinder ohne Preis und ohne Kauf-Knopf – Kaufen nur im Bereich für Erwachsene']],
   ['3.28.1', '2026-11-19', ['Fehlerbehebung: Die App startet jetzt auch, wenn im Speicher kein Profil liegt']],

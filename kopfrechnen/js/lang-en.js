@@ -2555,4 +2555,5 @@ I18N.add('en', {"% sind":"% are",
 "🔒 Für Eltern":"🔒 For parents",
 "Was Pro enthält · Code einlösen":"What Pro includes · redeem a code",
 "Pro-Hinweise für Kinder ohne Preis und ohne Kauf-Knopf – Kaufen nur im Bereich für Erwachsene":"Pro notes for children without price or buy button – buying only in the area for adults",
-"Adventskalender ohne Gutschein-Hinweise":"Advent calendar without voucher notes"});
+"Adventskalender ohne Gutschein-Hinweise":"Advent calendar without voucher notes",
+"Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben":"New on-screen keypad in the style of the calculators on our website: calm keys that give gently when you tap them"});
