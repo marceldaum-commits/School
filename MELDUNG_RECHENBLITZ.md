@@ -6,7 +6,7 @@ Neueste Meldung oben.
 
 ## 15.12.2026 (A89) – 3.28.7: Duell – Einheiten-Hinweis in Englisch und Ukrainisch übersetzt
 
-- **Branch `a89-einheiten-i18n`, Basis `rechenblitz-duell-1213` (3.28.6, 30acf02 = live 3.28.5 + A71).** A71 ist damit Voraussetzung; wird A71 nicht freigegeben, A89 auf `rechenblitz-live` umsetzen (nur `i18n/`, `changelog.js`, `sw.js`, Bündel/`stand.json` neu erzeugen).
+- **Branch `a89-einheiten-i18n`, Basis `rechenblitz-live` = `rechenblitz-duell-1213` (3.28.6, 30acf02, laut `git ls-remote` am 15.12.).** Die unveröffentlichten Stände von `rechenblitz-test` (bis 3.39.0) sind nicht enthalten. Live-Übernahme als Fast-Forward von 30acf02 möglich.
 - **Fund:** Im Duell setzt `duelRender()` (`kopfrechnen/js/app.js`) die Hinweiszeile als „<pre> · <hint> · in <Einheit>“ zusammen. Das Wörterbuch kannte nur die Einheiten allein („Jahre“ → „years“), nicht „in <Einheit>“. Die Übersetzung zerlegt an „ · “ und schlägt „in Jahre“ nach, findet nichts und lässt den Teil deutsch: „in Jahre“, „in Tage“, „in Teile“, „in Uhr“; auf Ukrainisch auch „in km“, „in €“ usw. Andere Modi zeigen die Einheit ohne „in“ (eigenes Feld bzw. „{} Jahre“) und waren schon übersetzt.
 - **Änderung (nur Übersetzung, vorhandener Weg):** 32 Zeilen „in <Einheit>“ in `i18n/uebersetzungen.tsv`, `node i18n/build.js`. Alle 32 Einheiten, die `makeTask()` in allen Themen und Stufen erzeugen kann: ct, €, %, x, g, m, cm, dm, mm, kg, h, l, ml, Tage, km, min, t, s, m², ha, dm³, cm², dm², cm³, m³, a, m/s, km/h, Uhr, °, Teile, Jahre.
   - EN: „in years“, „in days“, „in parts“, „o'clock“, Abkürzungen „in km“ usw.
