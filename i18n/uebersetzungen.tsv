@@ -2564,3 +2564,37 @@ Pro-Hinweise für Kinder ohne Preis und ohne Kauf-Knopf – Kaufen nur im Bereic
 Adventskalender ohne Gutschein-Hinweise	Advent calendar without voucher notes	Адвент-календар без згадок про ваучер
 Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben	New on-screen keypad in the style of the calculators on our website: calm keys that give gently when you tap them	Нова екранна клавіатура в стилі калькуляторів на нашому сайті: спокійні клавіші, що м’яко піддаються під час натискання
 Duell auf kleinen Handys: Das Antwortfeld zwischen den zwei Tastenfeldern ist wieder gut zu sehen	Duel on small phones: the answer box between the two keypads is easy to see again	Дуель на малих телефонах: поле відповіді між двома клавіатурами знову добре видно
+# Einheiten-Hinweis im Duell („in <Einheit>“, app.js duelRender) – A89; alle Einheiten aus makeTask(), Prüfung: tests/duell-einheiten.js
+in ct	in ct	у ц
+in €	in €	у €
+in %	in %	у %
+in x	in x	у x
+in g	in g	у г
+in m	in m	у м
+in cm	in cm	у см
+in dm	in dm	у дм
+in mm	in mm	у мм
+in kg	in kg	у кг
+in h	in h	у год
+in l	in l	у л
+in ml	in ml	у мл
+in Tage	in days	у днях
+in km	in km	у км
+in min	in min	у хв
+in t	in t	у т
+in s	in s	у с
+in m²	in m²	у м²
+in ha	in ha	у га
+in dm³	in dm³	у дм³
+in cm²	in cm²	у см²
+in dm²	in dm²	у дм²
+in cm³	in cm³	у см³
+in m³	in m³	у м³
+in a	in a	в а
+in m/s	in m/s	у м/с
+in km/h	in km/h	у км/год
+in Uhr	o'clock	година
+in °	in °	у °
+in Teile	in parts	у деталях
+in Jahre	in years	у роках
+Duell auf Englisch und Ukrainisch: Der Hinweis zur Einheit (z. B. „in years“) ist jetzt übersetzt	Duel in English and Ukrainian: the unit hint (e.g. “in years”) is now translated	Дуель англійською та українською: підказку про одиницю (напр. «у роках») тепер перекладено

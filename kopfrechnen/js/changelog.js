@@ -1,8 +1,9 @@
 'use strict';
 // Rechenblitz – Versionen mit Datum (neueste oben). Wird unter „Was ist neu?“ angezeigt.
-const APP_VERSION = '3.28.6';
-const APP_DATE = '2026-12-13';
+const APP_VERSION = '3.28.7';
+const APP_DATE = '2026-12-15';
 const CHANGELOG = [
+  ['3.28.7', '2026-12-15', ['Duell auf Englisch und Ukrainisch: Der Hinweis zur Einheit (z. B. „in years“) ist jetzt übersetzt']],
   ['3.28.6', '2026-12-13', ['Duell auf kleinen Handys: Das Antwortfeld zwischen den zwei Tastenfeldern ist wieder gut zu sehen']],
   ['3.28.5', '2026-12-13', ['Neue Bildschirm-Tastatur im Design der Rechner auf unserer Website: ruhige Tasten, die beim Tippen sanft nachgeben']],
   ['3.28.3', '2026-11-19', ['Adventskalender ohne Gutschein-Hinweise']],
